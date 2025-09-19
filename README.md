@@ -1,20 +1,101 @@
-# Introduction 
-TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project. 
+# Shopping Cart API
 
-# Getting Started
-TODO: Guide users through getting your code up and running on their own system. In this section you can talk about:
-1.	Installation process
-2.	Software dependencies
-3.	Latest releases
-4.	API references
+## Introduction
 
-# Build and Test
-TODO: Describe and show how to build your code and run the tests. 
+This project implements a simple e-commerce shopping cart API in C#/.NET Core based on an original Java snippet.
 
-# Contribute
-TODO: Explain how other users and developers can contribute to make your code better. 
+**Objectives:** Improve code readability, maintainability, and correctness, while applying **SOLID principles** and preserving the original business functionality.
 
-If you want to learn more about creating good readme files then refer the following [guidelines](https://docs.microsoft.com/en-us/azure/devops/repos/git/create-a-readme?view=azure-devops). You can also seek inspiration from the below readme files:
-- [ASP.NET Core](https://github.com/aspnet/Home)
-- [Visual Studio Code](https://github.com/Microsoft/vscode)
-- [Chakra Core](https://github.com/Microsoft/ChakraCore)
+The API allows users to:
+
+* Add items to a cart and get the current total.
+* Handle invalid input gracefully.
+* Log Events using ILogger
+
+---
+
+## Approach
+
+* Converted Java snippet to C#/.NET Core.
+* Applied **SOLID principles**:
+
+  * Controllers handle HTTP requests; services handle business logic.
+  * Models enforce domain rules; interfaces allow extensibility.
+* `AddItem` automatically adds items and calculates totals; no separate `getTotal` endpoint needed.
+* Centralized exception handling using middleware.
+
+---
+
+## API Endpoint
+
+### Add Item to Cart
+
+```
+POST /shop/addItem
+Content-Type: application/json
+```
+
+**Request Body**
+
+```json
+{
+  "cartId": 1,
+  "itemName": "Widget",
+  "price": 10.00,
+  "quantity": 2
+}
+```
+
+**Response**
+
+```json
+{
+  "message": "Item added successfully",
+  "cartId": 1,
+  "total": 20,
+  "items": [
+    { "itemName": "Widget", "price": 10, "quantity": 2 }
+  ]
+}
+```
+
+> **Note:** `getTotal` endpoint was removed because totals are derived from the cart ,This ensures up-to-date totals without requiring a separate call, reducing redundant endpoints and keeping the API simple and consistent
+
+---
+
+## Models
+
+### CartItem
+
+* Represents a single item in the cart.
+* Validates item name, price, and quantity.
+* Includes method to safely add quantity.
+
+### Cart
+
+* Contains a list of `CartItem` objects.
+* Handles merging duplicate items.
+
+### AddItemRequest
+
+* Request model for adding items.
+* Validated using FluentValidation or `[Required]` / `[Range]`.
+
+---
+
+## Libraries / Technologies Used
+
+* **ASP.NET Core Web API** – HTTP endpoints.
+* **FluentValidation** – request validation.
+* **ILogger** – logs key cart events.
+* **System.Linq** – sums totals.
+* **Global Exception Middleware** – centralized exception handling.
+
+---
+
+## Design Considerations
+
+* Single `AddItem` endpoint ensures consistent totals without redundant calls.
+* SOLID principles maintain clean separation of concerns.
+* Domain-driven design keeps business rules encapsulated in models.
+

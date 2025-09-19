@@ -50,7 +50,6 @@ Content-Type: application/json
 
 ```json
 {
-  "message": "Item added successfully",
   "cartId": 1,
   "total": 20,
   "items": [

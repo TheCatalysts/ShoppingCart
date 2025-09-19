@@ -17,8 +17,6 @@
 
         public void AddQuantity(int quantity)
         {
-            if (quantity <= 0)
-                throw new ArgumentOutOfRangeException(nameof(quantity), "Quantity added is invalid");
             Quantity += quantity;
         }
     }

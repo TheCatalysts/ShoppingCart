@@ -1,6 +1,5 @@
 using FluentValidation;
 using FluentValidation.AspNetCore;
-using Microsoft.AspNetCore.Diagnostics;
 using ShoppingCart.Middleware;
 using ShoppingCart.Models.Validators;
 

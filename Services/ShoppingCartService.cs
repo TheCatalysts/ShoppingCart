@@ -12,13 +12,19 @@ namespace ShoppingCart.Services
             _logger = logger;
         }
 
-        public Cart AddItem(int cartId, CartItem item)
+        public Task<AddItemResponse> AddItem(int cartId, CartItem item)
         {
             var cart = EnsureCartExists(cartId);
             cart.AddOrMergeItem(item);
-            _logger.LogInformation($"Added {item.Quantity} x {item.ItemName} to cart {cartId}",
-            item.Quantity, item.ItemName, cartId);
-            return cart;
+
+            _logger.LogInformation($"{item.ItemName} successfully added to Cart {cartId}");
+
+            return Task.FromResult(new AddItemResponse
+            {
+                CartId = cartId,
+                Total = cart.GetTotal(),
+                Items = cart.Items
+            });
         }
 
         private Cart EnsureCartExists(int cartId)

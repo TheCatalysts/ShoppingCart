@@ -4,6 +4,6 @@ namespace ShoppingCart.Services
 {
     public interface IShoppingCartService
     {
-        Cart AddItem(int CartId,CartItem cartItem);
+        Task<AddItemResponse> AddItem(int CartId,CartItem cartItem);
     }
 }

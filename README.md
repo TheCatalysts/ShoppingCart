@@ -16,13 +16,14 @@ The API allows users to:
 
 ## Approach
 
-* Converted Java snippet to C#/.NET Core.
+* Converted Java snippet to C#/.NET Core, Find JavaToC#ConvertedCode NB: This is the code I used to make refactors.
 * Applied **SOLID principles**:
 
   * Controllers handle HTTP requests; services handle business logic.
   * Models enforce domain rules; interfaces allow extensibility.
 * `AddItem` automatically adds items and calculates totals; no separate `getTotal` endpoint needed.
 * Centralized exception handling using middleware.
+* Used ILogger for logging messages.
 
 ---
 
@@ -95,6 +96,7 @@ Content-Type: application/json
 ## Design Considerations
 
 * Single `AddItem` endpoint ensures consistent totals without redundant calls.
+* Added IShoppingCartService + ICartTotalCalculator 
 * SOLID principles maintain clean separation of concerns.
 * Domain-driven design keeps business rules encapsulated in models.
 

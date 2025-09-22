@@ -1,0 +1,76 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using System;
+using System.Collections.Generic;
+
+namespace ShoppingCartApi.Controllers
+{
+    [ApiController]
+    [Route("shop")]
+    public class ShoppingCartController : ControllerBase
+    {
+        // Store carts in memory (in real app, this would be a database)
+        private static Dictionary<string, Dictionary<string, object>> carts = new();
+
+        [HttpPost("addItem")]
+        public string AddItem(
+            [FromQuery] string cartId,
+            [FromQuery] string itemName,
+            [FromQuery] double price,
+            [FromQuery] int quantity)
+        {
+            // Get or create cart
+            if (!carts.TryGetValue(cartId, out var cart))
+            {
+                cart = new Dictionary<string, object>();
+                carts[cartId] = cart;
+            }
+
+            // Add item to cart
+            string itemKey = itemName + "_" + price;
+            if (cart.ContainsKey(itemKey))
+            {
+                // Item already exists, update quantity
+                int existingQty = (int)cart[itemKey];
+                cart[itemKey] = existingQty + quantity;
+            }
+            else
+            {
+                cart[itemKey] = quantity;
+            }
+
+            // Calculate total
+            double total = 0;
+            foreach (var key in cart.Keys)
+            {
+                string[] parts = key.Split('_');
+                double itemPrice = double.Parse(parts[1]);
+                int itemQty = (int)cart[key];
+                total += itemPrice * itemQty;
+            }
+
+            Console.WriteLine($"Cart {cartId} total: {total}");
+            return $"Item added. Total: {total}";
+        }
+
+        [HttpGet("getTotal")]
+        public string GetTotal([FromQuery] string cartId)
+        {
+            if (!carts.TryGetValue(cartId, out var cart))
+            {
+                return "Cart not found";
+            }
+
+            // Calculate total
+            double total = 0;
+            foreach (var key in cart.Keys)
+            {
+                string[] parts = key.Split('_');
+                double itemPrice = double.Parse(parts[1]);
+                int itemQty = (int)cart[key];
+                total += itemPrice * itemQty;
+            }
+
+            return $"Total: {total}";
+        }
+    }
+}

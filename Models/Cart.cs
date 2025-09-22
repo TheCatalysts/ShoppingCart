@@ -7,8 +7,8 @@ namespace ShoppingCart.Models
 
         public Cart(int cartId)
         {
-            //if (cartId <= 0)
-            //    throw new ArgumentOutOfRangeException(nameof(cartId), "CartId is invalid");
+            if (cartId <= 0)
+                throw new ArgumentOutOfRangeException(nameof(cartId), "CartId is invalid");
             CartId = cartId;
         }
 

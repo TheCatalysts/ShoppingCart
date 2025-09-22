@@ -1,6 +1,12 @@
 @ShoppingCart_HostAddress = http://localhost:5098
-
-GET {{ShoppingCart_HostAddress}}/weatherforecast/
+POST {{ShoppingCart_HostAddress}}/shop/addItem
+Content-Type: application/json
 Accept: application/json
 
-###
+{
+  "cartId": 1,
+  "itemName": "Widget",
+  "price": 10.00,
+  "quantity": 1
+}
+

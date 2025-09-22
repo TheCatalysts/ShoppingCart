@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using ShoppingCart.Models;
 using ShoppingCart.Services;
 
-namespace ShoppingCartApi.Controllers
+namespace ShoppingCart.Controllers
 {
     [ApiController]
     [Route("shop")]
@@ -20,8 +20,7 @@ namespace ShoppingCartApi.Controllers
         {
             if (!ModelState.IsValid) { return BadRequest(ModelState); }
 
-            var cartItem = new CartItem(request.ItemName, request.Price, request.Quantity);
-            var response = await _cartService.AddItem(request.CartId, cartItem);
+            var response = await _cartService.AddItem(request);
 
             return Ok(response);
         }

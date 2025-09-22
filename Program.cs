@@ -2,6 +2,7 @@ using FluentValidation;
 using FluentValidation.AspNetCore;
 using ShoppingCart.Middleware;
 using ShoppingCart.Models.Validators;
+using ShoppingCart.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,7 +11,8 @@ builder.Services.AddControllers();
 builder.Services.AddFluentValidationAutoValidation();
 
 // Register your ShoppingCart service
-builder.Services.AddSingleton<ShoppingCart.Services.IShoppingCartService, ShoppingCart.Services.ShoppingCartService>();
+builder.Services.AddSingleton<IShoppingCartService,ShoppingCartService>();
+builder.Services.AddSingleton<ICartTotalCalculator,DefaultCartCalculator>();
 
 // Register validators
 builder.Services.AddValidatorsFromAssemblyContaining<CartItemValidator>();

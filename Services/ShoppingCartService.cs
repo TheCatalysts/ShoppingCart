@@ -6,23 +6,27 @@ namespace ShoppingCart.Services
     {
         private readonly Dictionary<int, Cart> _carts = new();
         private readonly ILogger<ShoppingCartService> _logger;
+        private readonly ICartTotalCalculator _totalCalculator;
 
-        public ShoppingCartService(ILogger<ShoppingCartService> logger)
+        public ShoppingCartService(ILogger<ShoppingCartService> logger, ICartTotalCalculator totalCalculator)
         {
             _logger = logger;
+            _totalCalculator = totalCalculator;
         }
 
-        public Task<AddItemResponse> AddItem(int cartId, CartItem item)
+        public Task<AddItemResponse> AddItem(AddItemRequest itemRequest)
         {
-            var cart = EnsureCartExists(cartId);
-            cart.AddOrMergeItem(item);
+            var cart = EnsureCartExists(itemRequest.CartId);
+            cart.AddItemToCart(itemRequest.ItemName, itemRequest.Price, itemRequest.Quantity);
 
-            _logger.LogInformation($"{item.ItemName} successfully added to Cart {cartId}");
+            var total = _totalCalculator.CalculateTotal(cart);
+
+            _logger.LogInformation($"{itemRequest.Quantity} X {itemRequest.ItemName} successfully added to Cart {itemRequest.CartId}");
 
             return Task.FromResult(new AddItemResponse
             {
-                CartId = cartId,
-                Total = cart.GetTotal(),
+                CartId = cart.CartId,
+                Total = total,
                 Items = cart.Items
             });
         }
